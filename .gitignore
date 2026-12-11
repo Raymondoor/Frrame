@@ -1,10 +1,12 @@
-# project stuff
-.env
-.env.prod
+# Environment Files
+/env.php
+/env.prod.php
+/.env
+/.env.prod
 
-# application stuff
-/vendor/
+# Packages
+/vendor
+/node_modules
 
-/node_modules/
-/package-lock.json
+# Tools
 /.phpunit.result.cache

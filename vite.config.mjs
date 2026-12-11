@@ -3,7 +3,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
 	base : '',
 	publicDir: false,
-	// Enable the manifest file for production
 	build: {
 		manifest: true,
 		outDir: 'public/dist',

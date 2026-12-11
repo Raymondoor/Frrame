@@ -1,10 +1,15 @@
 <?php declare(strict_types=1);
+namespace App\Migration;
 require_once __DIR__.'/../../vendor/autoload.php';
-use Frrame\Component\DBstatement;
-use Frrame\Migration\CreateLogsTable;
-$schemas = [
-    CreateLogsTable::class
+use App\Engine\Core\Env;
+use App\Engine\Extension\Database;
+
+$migrations = [
+	// M0001CreateFooTable::class,
 ];
-foreach($schemas as $schema){
-    DBstatement::exec($schema::up());
+Env::load(__DIR__.'/../../env.php');
+Database::connect(Env::get('DB_DRIVER'),Env::get('DB_DSN'),Env::get('DB_USER'),Env::get('DB_PASS'));
+foreach($migrations as $migration){
+	Database::exec($migration->up());
 }
+return;

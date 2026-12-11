@@ -1,27 +1,11 @@
 {
   "resource/asset/script/app.js": {
-    "file": "assets/app-B5B4xjk1.js",
+    "file": "assets/app-CIzy3OIR.js",
     "name": "app",
     "src": "resource/asset/script/app.js",
     "isEntry": true,
-    "dynamicImports": [
-      "resource/asset/script/page/admin-home.js",
-      "resource/asset/script/page/public-home.js"
-    ]
-  },
-  "resource/asset/script/page/admin-home.js": {
-    "file": "assets/admin-home-CndOjE9K.js",
-    "name": "admin-home",
-    "src": "resource/asset/script/page/admin-home.js",
-    "isDynamicEntry": true
-  },
-  "resource/asset/script/page/public-home.js": {
-    "file": "assets/public-home-wrBDqYYW.js",
-    "name": "public-home",
-    "src": "resource/asset/script/page/public-home.js",
-    "isDynamicEntry": true,
     "css": [
-      "assets/public-home-Bst4MDxL.css"
+      "assets/app-E2F4X9vr.css"
     ]
   }
 }

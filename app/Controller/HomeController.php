@@ -1,0 +1,29 @@
+<?php declare(strict_types=1);
+namespace App\Controller;
+use App\Base\Controller;
+use App\Engine\Core\Env;
+use App\Engine\Http\Request;
+use App\Engine\Http\Response;
+use App\Engine\Http\RouteAttribute;
+use App\Facade\MiddlewareFacade;
+use App\View\HtmlPresenter;
+use App\View\Context\PageContext;
+use App\View\Extension\I18n;
+class HomeController extends Controller{
+	#[RouteAttribute(method:'GET', path:'/', accept:'text/html')] // just a metadata, not referenced anywhere.
+	public static function index(Request $request):Response{
+		MiddlewareFacade::web();
+		I18n::setLanguage('en');
+		I18n::load('public');
+		$res = new Response();
+		$page = new PageContext();
+		$page->title('Frrame');
+		$page->index('home');
+		$html = new HtmlPresenter();
+		$html->set('page',$page)
+			->set('message', 'Thank you for using '.Env::get('APP_NAME').'!');
+		$html->render('/home.php');
+		$res->body($html->getClean());
+		return $res;
+	}
+}

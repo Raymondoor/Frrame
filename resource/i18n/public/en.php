@@ -6,6 +6,6 @@ return [
     ],
     'welcome' => [
         'title' => 'Welcome to {name}!',
-        'desc' => 'As a simple starting point for building an application.'
+        'desc' => 'A simple starting point for building an application.'
     ],
 ];

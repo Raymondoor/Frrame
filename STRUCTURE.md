@@ -15,7 +15,6 @@ It describes the repository as it exists today, rather than defining requirement
 ├── log/
 ├── public/
 ├── test/
-├── agent/
 ├── composer.json
 ├── package.json
 └── ...
@@ -30,12 +29,15 @@ The directory is organized by the role of the code rather than by technical laye
 ```text
 app/
 ├── Base/
-├── Component/
 ├── Controller/
 ├── Dictionary/
+├── Engine/
 ├── Facade/
+├── Factory/
 ├── Logic/
-├── Model/
+├── Record/
+├── Store/
+├── Util/
 └── View/
 ```
 
@@ -81,14 +83,6 @@ Contains automated tests for the application.
 
 The current repository uses PHPUnit for PHP testing.
 
-### `agent/`
-
-Contains documentation intended for AI coding agents working with the repository.
-
-It describes both the Frrame concept and implementation details that are useful when modifying the codebase.
-
-This directory is not part of the application structure that developers are expected to reproduce in an application using Frrame.
-
 ## Application Structure
 
 The current implementation organizes `app/` according to several recurring roles.
@@ -98,12 +92,6 @@ The current implementation organizes `app/` according to several recurring roles
 Contains base classes used by other application classes.
 
 These provide shared behavior where inheritance is appropriate.
-
-### `Component/`
-
-Contains reusable application components.
-
-Components generally encapsulate functionality that can be used by multiple parts of the application without belonging to a particular page or business operation.
 
 ### `Controller/`
 
@@ -115,15 +103,27 @@ Contains fixed sets of application values.
 
 These are useful for values that have a defined set of possible states or names.
 
+### `Engine/`
+
+Contains .... @fix
+
 ### `Facade/`
 
 Contains simplified interfaces to functionality that may otherwise require interacting with several underlying objects or services.
+
+### `Factory/`
+
+Contains .... @fix
 
 ### `Logic/`
 
 Contains application logic that does not naturally belong to a controller, model, or reusable component.
 
-### `Model/`
+### `Record/`
+
+Contains .... @fix like an dto or orm but readonly. check the base class for understanding
+
+### `Store/` @fix name changed
 
 Contains models representing and interacting with application data.
 
@@ -159,8 +159,7 @@ Several files in the repository support development rather than the application 
 
 * `composer.json` — PHP dependencies and Composer configuration
 * `package.json` — frontend dependencies and npm scripts
-* `phpunit.xml` — PHPUnit configuration
-* `.env.sample` — example environment configuration
+* `env.sample.php` — example environment configuration
 
 These describe the current implementation and its development environment.
 

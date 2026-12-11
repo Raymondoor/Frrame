@@ -1,14 +1,18 @@
 <?php declare(strict_types=1);
-namespace Frrame\View\Context;
+namespace App\View\Context;
+
+use App\Engine\Core\Url;
 final class PageContext{
 	/** @var array<string,mixed> */
 	public $page = [
+		'HOME_URL' => 'http://localhost',
 		'TITLE' => 'Title',
 		'INDEX' => 'index',
 		'ALIAS' => 'Alias'
 	];
 	/** @param array<string,mixed> $page */
 	public function __construct(array $page = []){
+		$this->page['HOME_URL'] = Url::home();
 		if($page !== []) $this->set($page);
 	}
 	/**

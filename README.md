@@ -40,16 +40,7 @@ Frrame instead provides a starting way to organize those decisions.
 
 The repository itself can be used as a starting point for a PHP application. Remove the example application code and replace it with the code belonging to the project being built.
 
-The current repository uses Composer, PHPUnit, Vite, and a `public/` document root. These are the choices of this repository and are not requirements of Frrame.
-
-## Documentation
-
-The `agent/structure/` directory contains two different kinds of information:
-
-* `concept.md` describes Frrame's intended scope and structure.
-* `implementation.md` describes the concrete implementation currently present in this repository.
-
-Keeping those separate is intentional.
+The current repository uses Composer, Vite, and a `public/` document root. These are the choices of this repository and are not requirements of Frrame.
 
 ## Status
 
@@ -73,13 +64,19 @@ composer install
 npm install
 ```
 
-Copy `.env.sample` to `.env` and configure the application as needed.
+Copy `env.sample.php` to `env.php` and configure the application as needed.
 
-The repository's own development setup uses Vite and PHPUnit. Refer to `package.json` and `phpunit.xml` for the available commands and configuration.
+The repository's own development setup uses Vite. Refer to `package.json` for the available commands and configuration.
 
 
 Run the development server:
 
 ```bash
 npx vite
+```
+
+Build the frontend assets:
+
+```bash
+npx vite build
 ```
