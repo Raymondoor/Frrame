@@ -1,11 +1,11 @@
 <?php declare(strict_types=1);
 return [
-    'APP_PROD' => false,
+    'APP_PROD' => true,
     'APP_ERROR_ALL' => true,
     'APP_DEBUG' => true,
-    'APP_NAME' => 'Rapp',
+    'APP_NAME' => 'Frrame',
     'APP_VERSION' => '1.0.0',
-    'APP_URL' => 'http://localhost',
+    'APP_URL' => 'http://localhost', // set to app root
     'APP_LOCALE' => 'en',
     'APP_TIMEZONE' => 'UTC',
 
