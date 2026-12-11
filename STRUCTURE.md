@@ -105,7 +105,7 @@ These are useful for values that have a defined set of possible states or names.
 
 ### `Engine/`
 
-Contains .... @fix
+Contains the parts the application runs on.
 
 ### `Facade/`
 
@@ -113,21 +113,19 @@ Contains simplified interfaces to functionality that may otherwise require inter
 
 ### `Factory/`
 
-Contains .... @fix
+Contains classes responsible for constructing and assembling other objects.
 
 ### `Logic/`
 
-Contains application logic that does not naturally belong to a controller, model, or reusable component.
+Contains application logic that does not naturally belong to a controller, record, store, or reusable component.
 
 ### `Record/`
 
-Contains .... @fix like an dto or orm but readonly. check the base class for understanding
+Contains read-only representations of application data and the relations it is chained to.
 
-### `Store/` @fix name changed
+### `Store/`
 
-Contains models representing and interacting with application data.
-
-The current implementation uses models for persistence-related operations and representations of application data.
+Contains the queries belonging to application data.
 
 ### `View/`
 

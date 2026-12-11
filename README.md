@@ -24,7 +24,7 @@ log/        runtime logs
 
 A project may add, remove, or reorganize parts of this structure as its requirements develop.
 
-The internal organization of `app/` and `resource/` is similarly open. Controllers, models, components, dictionaries, views, and other roles may be useful, but an application is not required to contain all of them.
+The internal organization of `app/` and `resource/` is similarly open. Controllers, records, stores, dictionaries, views, and other roles may be useful, but an application is not required to contain all of them.
 
 ## What Frrame is
 
