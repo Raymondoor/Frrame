@@ -26,4 +26,14 @@ class HomeController extends Controller{
 		$res->body($html->getClean());
 		return $res;
 	}
+	#[RouteAttribute(method:'GET', path:'/debug', accept:'text/html')]
+	public static function debug(Request $request):Response{
+		$res = new Response();
+		$res->body(function()use($request):void{
+			echo '<pre>';
+			var_dump($request);
+			echo '</pre>';
+		});
+		return $res;
+	}
 }
