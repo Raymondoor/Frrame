@@ -12,44 +12,26 @@ final readonly class RequestHeader{
 		$this->loadProtocol();
 		$this->loadFields();
 	}
-	/**
-	 * Value of `$_SERVER[$key]` or `null`
-	 * @param string $key
-	 * @return ?string
-	 */
+	/** Value of `$_SERVER[$key]` or `null` */
 	public function server(string $key):?string{
 		$val = $_SERVER[$key] ?? null;
 		return is_string($val) ? $val : null;
 	}
-	/**
-	 * Returns HTTP request method
-	 * @return string
-	 */
+	/** Returns HTTP request method */
 	public function method():?RequestMethod{
 		return $this->method;
 	}
-	/**
-	 * Returns value of a given request header
-	 * @param string $key
-	 * @return ?string
-	 */
+	/** Returns value of a given request header */
 	public function getH(string $key):?string{
 		// caps are irrelevant
 		return $this->fields[strtolower($key)] ?? null;
 	}
-	/**
-	 * Appended 'X-' to `RequestHeader::getH()`
-	 * @param string $key
-	 * @return ?string
-	 */
+	/** Appended 'X-' to `RequestHeader::getH()` */
 	public function getXH(string $key):?string{
 		return $this->getH('X-'.$key);
 	}
 	/**
 	 * Compare a given value to the value in header.
-	 * @param string $key
-	 * @param string $value
-	 * @param bool $caseSensitive
 	 * @return bool `true` if exact match
 	 */
 	public function isH(string $key, string $value, bool $caseSensitive = true):bool{
@@ -62,9 +44,6 @@ final readonly class RequestHeader{
 	}
 	/**
 	 * Compare a given value to the value in header.
-	 * @param string $key
-	 * @param string $value
-	 * @param bool $caseSensitive
 	 * @return bool `true` if exact or partial match
 	 */
 	public function containsH(string $key, string $value, bool $caseSensitive = true):bool{
