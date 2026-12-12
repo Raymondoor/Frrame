@@ -12,7 +12,7 @@ final class Core{
 		if(!Core\Log\Log::setPath(Core\Path::log())){
 			error_log('['.date('Y-m-d H:i:s').'] '.'Log path cannot be set. The application will run without logs.', 3, __DIR__.'/../../log/logger.log');
 		}
-		if(!Core\Ini::setErrorDisplay(Core\Env::get('APP_PROD',false))){
+		if(!Core\Ini::setErrorDisplay(!Core\Env::get('APP_PROD',true))){
 			Core\Log\Log::alert('bootstrap', 'Error display mode could not specified.');
 		}
 		if(!Core\Ini::setErrorReporting(Core\Env::get('APP_ERROR_ALL',false))){
