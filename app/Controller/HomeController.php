@@ -34,10 +34,13 @@ class HomeController extends Controller{
 		I18n::load('public');
 		$name = (string)Env::get('APP_NAME');
 		$version = (string)Env::get('APP_VERSION');
-		return new ApiTransceiver(new Response())->respond(
-			ApiTransceiver::SUCCESS,
-			I18n::t('public.status.ok',['name' => $name, 'version' => $version]),
-			['name' => $name, 'version' => $version]
+		return new ApiTransceiver(new Response(), $request->header)->respond(
+			ApiTransceiver::SUCCESS, I18n::t('public.status.ok', ['name' => $name, 'version' => $version]),
+			[
+				'name' => $name,
+				'version' => $version,
+				'gzipTest' => str_repeat('Frrame', 4096),
+			], true
 		);
 	}
 	#[RouteAttribute(method:'GET', path:'/debug', accept:'text/html')]

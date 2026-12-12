@@ -35,7 +35,7 @@ class LoginController extends Controller{
 		MiddlewareFacade::db();
 		I18n::setLanguage();
 		I18n::load('manager');
-		$api = new ApiTransceiver(new Response());
+		$api = new ApiTransceiver(new Response(), $request->header);
 		$input = $request->body->json ?? $request->body->form ?? [];
 		$email = is_string($input['email'] ?? null) ? trim($input['email']) : '';
 		$password = is_string($input['password'] ?? null) ? $input['password'] : '';
@@ -59,7 +59,7 @@ class LoginController extends Controller{
 		I18n::setLanguage();
 		I18n::load('manager');
 		Authentication::logout();
-		return new ApiTransceiver(new Response())->respond(
+		return new ApiTransceiver(new Response(), $request->header)->respond(
 			ApiTransceiver::SUCCESS,
 			I18n::t('manager.dashboard.loggedOut'),
 			['redirect' => '/login']
