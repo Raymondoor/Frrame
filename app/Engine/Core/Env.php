@@ -28,7 +28,9 @@ final class Env{
 		return true;
 	}
 	public static function loadIni():bool{
-		self::$data = parse_ini_file(self::$path);
-		return self::$data !== false;
+		$data = parse_ini_file(self::$path);
+		if($data === false)return false;
+		self::$data = $data;
+		return true;
 	}
 }

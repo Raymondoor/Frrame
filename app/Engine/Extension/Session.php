@@ -41,6 +41,15 @@ final class Session{
 		self::$cache = $_SESSION;
 		self::close();
 	}
+	public static function regenerateId(bool $deleteOld = true):bool{
+		self::startSafe();
+		$success = session_regenerate_id($deleteOld);
+		if($success){
+			self::$cache = $_SESSION;
+		}
+		self::close();
+		return $success;
+	}
 	/**
 	 * Retrieve value from cache
 	 * @param string $key

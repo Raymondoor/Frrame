@@ -7,7 +7,8 @@ use App\Engine\Core\Url;
 final class Cookie{
 	public static bool $secure = false;
 	public static function get(string $key, ?string $default = null):?string{
-		return $_COOKIE[$key] ?? $default;
+		$value = $_COOKIE[$key] ?? null;
+		return is_string($value) ? $value : $default;
 	}
 	public static function set(string $key, string $value, int $expiresSeconds, string $path = '/'):void{
 		setcookie($key,$value,[

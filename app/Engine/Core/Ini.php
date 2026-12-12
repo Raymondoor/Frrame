@@ -11,6 +11,9 @@ final readonly class Ini{
 	public static function set(string $option, string|int|float|bool|null $value):string|bool{
 		return ini_set($option, $value);
 	}
+	public static function get(string $option):string|false{
+		return ini_get($option);
+	}
 	public static function setErrorDisplay(bool $on = false):bool{
 		if($on){
 			self::set('display_errors', '1');

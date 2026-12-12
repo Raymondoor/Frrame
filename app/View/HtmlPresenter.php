@@ -36,11 +36,17 @@ class HtmlPresenter{
 	public function __isset(string $key):bool{
 		return isset($this->data[$key]);
 	}
-	/** @param string $file Path relative to set path. default is `resource/view/`. */
+	/**
+	 * includes a file. Never use client input directly.
+	 * @param string $file Path relative to set path. default is `resource/view/`. 
+	 */
 	public function render(string $file):void{
 		include(realpath($this->path.$file));
 	}
-	/** @param string $file Path relative to set path. default is `resource/view/`. */
+	/**
+	 * includes a file once. Never use client input directly.
+	 * @param string $file Path relative to set path. default is `resource/view/`.
+	 */
 	public function render_once($file):void{
 		include_once(realpath($this->path.$file));
 	}

@@ -12,7 +12,7 @@ class I18n{
 	 */
 	public const string VERSION = '2';
 	/**
-	 * @var array<string, array<string, string>>
+	 * @var array<string, array>
 	 */
 	public static array $translations = [];
 	public static ?string $language = null;
@@ -20,44 +20,74 @@ class I18n{
 	public static string $interpolationStart = '{';
 	public static string $interpolationEnd = '}';
 	public static function setDir(?string $dir = null):void{
-		if(!is_null($dir)){
-			self::$directory = $dir;
-		}else{
-			self::$directory = Path::resource().'/i18n/';
-		}
+		self::$directory = $dir ?? Path::resource().'/i18n';
 	}
 	/**
-	 * Sets the active language; falls back to the session's stored choice, then the `APP_LOCALE` env var, if $language is null.
-	 * $sessionKey is separate per area (e.g. `locale` for public, `admin_locale` for member/staff) so one area's
-	 * choice never overrides the other's.
+	 * Sets the active language; falls back to the session's stored choice,
+	 * then the APP_LOCALE environment variable.
 	 */
 	public static function setLanguage(?string $language = null, string $sessionKey = 'locale'):void{
-		if(!is_null($language)){
-			self::$language = $language;
-		}else{
-			self::$language = Session::get($sessionKey, Env::get('APP_LOCALE'));
+		if($language !== null){
+			self::$language = self::isValidLanguage($language) ? $language : null;
+			return;
 		}
+		$candidate = Session::get($sessionKey);
+		if(!is_string($candidate) || !self::isValidLanguage($candidate)){
+			$candidate = Env::get('APP_LOCALE');
+		}
+		self::$language = is_string($candidate) && self::isValidLanguage($candidate)
+			? $candidate
+			: null;
 	}
-	/**
-	 * Sets the placeholder delimiters used by `t()`'s context interpolation (default `{` / `}`).
-	 */
+	private static function isValidLanguage(string $language):bool{
+		return preg_match('/\A[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*\z/D', $language) === 1;
+	}
+	private static function isValidNamespace(string $namespace):bool{
+		return preg_match('~\A[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\z~D', $namespace) === 1;
+	}
 	public static function setInterpolation(string $start, string $end):void{
 		self::$interpolationStart = $start;
 		self::$interpolationEnd = $end;
 	}
 	/**
-	 * Loads `resource/i18n/{$namespace}/{language}.php` for each given namespace and merges it into
-	 * `$translations[$namespace]`. Silently no-ops a namespace whose file doesn't exist.
+	 * Loads `resource/i18n/{namespace}/{language}.php`.
+	 * Silently skips missing or invalid translation files.
 	 */
 	public static function load(string ...$namespaces):void{
+		if(self::$directory === null){
+			self::setDir();
+		}
+		if(self::$language === null){
+			self::setLanguage();
+		}
+		if(!is_string(self::$language) || !self::isValidLanguage(self::$language)){
+			return;
+		}
+		$base = realpath(self::$directory);
+		if($base === false || !is_dir($base)){
+			return;
+		}
 		foreach($namespaces as $namespace){
-			if(is_null(self::$language))self::setLanguage();
-			if(is_null(self::$directory))
-			$filePath = Path::resource().'/i18n/'.$namespace.'/'.self::$language.'.php';
-			if(file_exists($filePath)){
-				$translations[$namespace] = include $filePath;
-				self::$translations = array_merge(self::$translations, $translations);
+			if(!self::isValidNamespace($namespace)){
+				continue;
 			}
+			$filePath = realpath(
+				$base.DIRECTORY_SEPARATOR.
+				str_replace('/', DIRECTORY_SEPARATOR, $namespace).
+				DIRECTORY_SEPARATOR.self::$language.'.php'
+			);
+			if($filePath === false || !is_file($filePath)){
+				continue;
+			}
+			// Ensure the resolved file remains inside the i18n directory.
+			$prefix = rtrim($base, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR;
+			if(!str_starts_with($filePath, $prefix))continue;
+			$loaded = include $filePath;
+			if(!is_array($loaded))continue;
+			self::$translations[$namespace] = array_replace_recursive(
+				self::$translations[$namespace] ?? [],
+				$loaded
+			);
 		}
 	}
 	/**
@@ -81,7 +111,7 @@ class I18n{
 		}
 		foreach($context as $contextKey => $contextValue){
 			$placeholder = self::$interpolationStart.$contextKey.self::$interpolationEnd;
-			$value = str_replace($placeholder, (string)$contextValue, $value);
+			$value = str_replace($placeholder, $contextValue, $value);
 		}
 		return $value;
 	}

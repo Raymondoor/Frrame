@@ -28,11 +28,13 @@ class HomeController extends Controller{
 	}
 	#[RouteAttribute(method:'GET', path:'/debug', accept:'text/html')]
 	public static function debug(Request $request):Response{
+		MiddlewareFacade::web();
 		$res = new Response();
 		$res->body(function()use($request):void{
 			echo '<pre>';
 			var_dump($request);
 			echo '</pre>';
+			session_encode();
 		});
 		return $res;
 	}

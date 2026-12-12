@@ -47,7 +47,7 @@ class ApiTransceiver{
 		foreach($headers as $header => $value){
 			$this->response->header($header, $value);
 		}
-		$this->response->body(json_encode(['code' => $code, 'message' => $message, 'data' => $data]));
+		$this->response->body(json_encode(['code' => $code, 'message' => $message, 'data' => $data], JSON_THROW_ON_ERROR));
 		return $this->response;
 	}
 	/**
@@ -66,7 +66,7 @@ class ApiTransceiver{
 			echo substr(json_encode(['code' => $code, 'message' => $message]),0,-1).',"data":[';
 			$first = true;
 			foreach($data as $item){
-				echo ($first ? '' : ',').json_encode($item);
+				echo ($first ? '' : ',').json_encode($item, JSON_THROW_ON_ERROR);
 				$first = false;
 				if(ob_get_level() > 0) ob_flush();
 				flush();
