@@ -1,8 +1,5 @@
 <?php declare(strict_types=1);
 namespace App\Engine\Http\Request;
-
-use App\Engine\Core\Ini;
-
 final readonly class RequestBody{
 	/** @var array<string,mixed> */
 	public array $query;
@@ -26,8 +23,7 @@ final readonly class RequestBody{
 	 * null means reading failed; '' means an empty body.
 	 */
 	private function readRaw(RequestHeader $header):?string{
-		$contentType = $header->getH('Content-Type') ?? '';
-		if($header->method === RequestMethod::POST && stripos($contentType, 'multipart/form-data') === 0){
+		if($header->method === RequestMethod::POST && $this->contentType($header) === 'multipart/form-data'){
 			return null;
 		}
 		$stream = fopen('php://input', 'rb');
@@ -62,7 +58,8 @@ final readonly class RequestBody{
 			return null;
 		}
 		if($contentType === 'application/x-www-form-urlencoded'){
-			parse_str($this->raw ?? '', $data);
+			if($this->raw === null)return null;
+			parse_str($this->raw, $data);
 			return $data;
 		}
 		return null;
@@ -71,7 +68,8 @@ final readonly class RequestBody{
 		if($this->contentType($header) !== 'application/json'){
 			return null;
 		}
-		$data = json_decode($this->raw ?? '', true);
+		if($this->raw === null)return null;
+		$data = json_decode($this->raw, true);
 		return is_array($data) ? $data : null;
 	}
 	private function loadFiles(RequestHeader $header):array{
