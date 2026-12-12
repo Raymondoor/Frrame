@@ -92,13 +92,16 @@ final readonly class RequestHeader{
 			}
 		}
 		if(!isset($headers['authorization'])){
-			if(is_string($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? null)){
-				$headers['authorization'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
-			}elseif(is_string($_SERVER['PHP_AUTH_USER'] ?? null)){
-				$basic_pass = $_SERVER['PHP_AUTH_PW'] ?? '';
-				$headers['authorization'] = 'Basic '.base64_encode($_SERVER['PHP_AUTH_USER'].':'.$basic_pass);
-			}elseif(is_string($_SERVER['PHP_AUTH_DIGEST'] ?? null)){
-				$headers['authorization'] = $_SERVER['PHP_AUTH_DIGEST'];
+			$redirectAuth = $this->server('REDIRECT_HTTP_AUTHORIZATION');
+			$authUser = $this->server('PHP_AUTH_USER');
+			$authDigest = $this->server('PHP_AUTH_DIGEST');
+			if($redirectAuth !== null){
+				$headers['authorization'] = $redirectAuth;
+			}elseif($authUser !== null){
+				$basicPass = $this->server('PHP_AUTH_PW') ?? '';
+				$headers['authorization'] = 'Basic '.base64_encode($authUser.':'.$basicPass);
+			}elseif($authDigest !== null){
+				$headers['authorization'] = $authDigest;
 			}
 		}
 		$this->fields = $headers;
