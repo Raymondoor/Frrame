@@ -1,54 +1,64 @@
 <?php declare(strict_types=1);
 namespace App\Engine\Http\Request;
+
 final readonly class RequestBody{
-	public function __construct(){}
 	/** @var array<string,mixed> */
-	public ?array $query;
-	/** @var array<string,mixed> */
+	public array $query;
+	/** @var array<string,mixed>|null */
 	public ?array $form;
-	/** @var array<string,mixed> */
+	/** @var array<string,mixed>|null */
 	public ?array $json;
-	/** @var string */
 	public ?string $raw;
-	/** @var array<string,array{name:string,type:string,tmp_name:string,error:int,size:int}> Same shape as $_FILES; only ever populated on POST. */
-	public ?array $files;
-	public function load(RequestHeader $header):void{
-		$this->loadRaw($header);
-		$this->loadForm($header);
-		$this->loadJson($header);
-		$this->loadFiles($header);
-		$this->query = $_GET;
+	/** @var array Same shape as $_FILES */
+	public array $files;
+	public function __construct(RequestHeader $header){
+		$this->raw = $this->readRaw();
+		$this->query = is_array($_GET) ? $_GET : [];
+
+		$this->form = $this->loadForm($header);
+		$this->json = $this->loadJson($header);
+		$this->files = $this->loadFiles($header);
 	}
-	private function loadRaw(RequestHeader $header):void{
-		if(!isset($this->raw)){
-			$this->raw = file_get_contents('php://input') ?? null;
-		}
+	/**
+	 * Read the original request body.
+	 * null means reading failed; '' means an empty body.
+	 */
+	private function readRaw():?string{
+		$raw = file_get_contents('php://input');
+		return $raw === false ? null : $raw;
 	}
-	private function loadForm(RequestHeader $header):void{
+	private function loadForm(RequestHeader $header):?array{
+		$contentType = $this->contentType($header);
 		if($header->method === RequestMethod::POST){
-			$this->form = $_POST ?? null;
-		}elseif($header->containsH('Content-Type','application/x-www-form-urlencoded') && ($header->method !== RequestMethod::POST)){
-			parse_str($this->raw, $data);
-			$this->form = $data;
-		}else{
-			$this->form = null;
-		}
-	}
-	private function loadJson(RequestHeader $header):void{
-		if($header->containsH('Content-Type','application/json')){
-			$data = json_decode($this->raw, true);
-			if(is_array($data)){
-				$this->json = $data;
+			if($contentType === 'application/x-www-form-urlencoded' || $contentType === 'multipart/form-data'){
+				return is_array($_POST) ? $_POST : [];
 			}
-		}else{
-			$this->json = null;
+			return null;
 		}
+		if($contentType === 'application/x-www-form-urlencoded'){
+			parse_str($this->raw ?? '', $data);
+			return $data;
+		}
+		return null;
 	}
-	private function loadFiles(RequestHeader $header):void{
-		if($header->method === RequestMethod::POST){
-			$this->files = $_FILES ?? null;
-		}else{
-			$this->files = null;
+	private function loadJson(RequestHeader $header):?array{
+		if($this->contentType($header) !== 'application/json'){
+			return null;
 		}
+		$data = json_decode($this->raw ?? '', true);
+		return is_array($data) ? $data : null;
+	}
+	private function loadFiles(RequestHeader $header):array{
+		if($header->method !== RequestMethod::POST){
+			return [];
+		}
+		return is_array($_FILES) ? $_FILES : [];
+	}
+	private function contentType(RequestHeader $header):?string{
+		$value = $header->getH('Content-Type');
+		if($value === null){
+			return null;
+		}
+		return strtolower(trim(explode(';', $value, 2)[0]));
 	}
 }

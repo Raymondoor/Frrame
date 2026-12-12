@@ -12,8 +12,6 @@ final class RequestBuilder{
 		return new RequestHeader();
 	}
 	public static function buildBody(RequestHeader $h):RequestBody{
-		$b = new RequestBody();
-		$b->load($h);
-		return $b;
+		return new RequestBody($h);
 	}
 }
