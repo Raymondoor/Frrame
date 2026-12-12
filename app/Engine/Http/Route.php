@@ -2,7 +2,7 @@
 namespace App\Engine\Http;
 use App\Engine\Http\Request;
 use App\Engine\Http\Request\RequestMethod;
-final class Route {
+final class Route{
 	public readonly \Closure $proc;
 	public readonly RequestMethod $method;
 	public readonly ?string $path;
@@ -24,15 +24,13 @@ final class Route {
 		}
 		[$this->regex, $this->parameters] = self::compilePath($this->path);
 	}
-	public function setParams(array $params): void {
+	public function setParams(array $params):void{
 		$this->params = $params;
 	}
 	public function run(Request $request):mixed{
 		return ($this->proc)($request, $this->params);
 	}
-	/**
-	 * Create a route definition.
-	 */
+	/** Create a route definition. */
 	public static function route(string|RequestMethod $method, ?string $path, \Closure $proc):Route{
 		if(is_string($method)){
 			$method = RequestMethod::tryFrom(strtoupper($method));
@@ -45,7 +43,7 @@ final class Route {
 	 * @param Route[]|array[] $group
 	 * @return Route[]
 	 */
-	public static function group(string $path, array $group): array {
+	public static function group(string $path, array $group):array{
 		$prefix = self::normalizePath($path);
 		$routes = [];
 		foreach($group as $item){
@@ -66,13 +64,19 @@ final class Route {
 		}
 		return $routes;
 	}
-	/**
-	 * Compile a route path into a regex and parameter names.
-	 */
-	private static function compilePath(string $path): array {
+	/** Compile a route path into a regex and parameter names. */
+	private static function compilePath(string $path):array{
+		if($path === '/')return ['#\A/\z#', []];
+		$segments = explode('/', trim($path, '/'));
+		if(in_array('', $segments, true)){
+			throw new \InvalidArgumentException('Route path must not contain empty segments.');
+		}
 		$names = [];
 		$regex = '';
-		foreach(explode('/', trim($path, '/')) as $segment){
+		foreach($segments as $segment){
+			if($segment === '.' || $segment === '..'){
+				throw new \InvalidArgumentException('Route path must not contain dot segments.');
+			}
 			$regex .= '/';
 			if(preg_match('/^\{([a-zA-Z_][a-zA-Z0-9_]*)\}$/D', $segment, $match)){
 				$name = $match[1];
@@ -90,7 +94,7 @@ final class Route {
 		}
 		return ['#\A' . $regex . '\z#', array_keys($names)];
 	}
-	private static function normalizePath(string $path): string {
+	private static function normalizePath(string $path):string{
 		$path = '/'.trim($path, '/');
 		return $path === '' ? '/' : $path;
 	}
