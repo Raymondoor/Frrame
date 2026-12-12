@@ -6,6 +6,7 @@ use App\Engine\Http\Request;
 use App\Engine\Http\Response;
 use App\Engine\Http\RouteAttribute;
 use App\Facade\MiddlewareFacade;
+use App\View\ApiTransceiver;
 use App\View\HtmlPresenter;
 use App\View\Context\PageContext;
 use App\View\Extension\I18n;
@@ -25,6 +26,19 @@ class HomeController extends Controller{
 		$html->render('/home.php');
 		$res->body($html->getClean());
 		return $res;
+	}
+	#[RouteAttribute(method:'GET', path:'/status', accept:'application/json')]
+	public static function status(Request $request):Response{
+		MiddlewareFacade::web();
+		I18n::setLanguage();
+		I18n::load('public');
+		$name = (string)Env::get('APP_NAME');
+		$version = (string)Env::get('APP_VERSION');
+		return new ApiTransceiver(new Response())->respond(
+			ApiTransceiver::SUCCESS,
+			I18n::t('public.status.ok',['name' => $name, 'version' => $version]),
+			['name' => $name, 'version' => $version]
+		);
 	}
 	#[RouteAttribute(method:'GET', path:'/debug', accept:'text/html')]
 	public static function debug(Request $request):Response{

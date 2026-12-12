@@ -7,5 +7,5 @@ namespace App\Base;
  * - `last()` returns the last inserted record for that table. Uses Database Extension to communicate, not the PDO itself.
  */
 abstract class Store{
-	abstract static string $tablename;
+	public static string $tablename = '';
 }

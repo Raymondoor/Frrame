@@ -1,0 +1,1 @@
+import{i as e}from"./shortcut-BaC0QZwP.js";async function t(t,n){return await new e(`/login`,`POST`).request({email:t,password:n})}async function n(){return await new e(`/logout`,`POST`).request({})}export{n,t};

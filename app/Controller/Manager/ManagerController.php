@@ -3,18 +3,32 @@ namespace App\Controller\Manager;
 use App\Base\Controller;
 use App\Engine\Core\Url;
 use App\Engine\Http\Request;
+use App\Engine\Http\Request\RequestMethod;
 use App\Engine\Http\Response;
 use App\Engine\Http\RouteAttribute;
 use App\Facade\MiddlewareFacade;
+use App\Logic\Authentication;
+use App\View\Context\PageContext;
+use App\View\Extension\I18n;
+use App\View\HtmlPresenter;
 class ManagerController extends Controller{
-	#[RouteAttribute(method:'GET', path:'/manager', accept:'text/html')]
+	#[RouteAttribute(method:RequestMethod::GET, path:'/manager', accept:'text/html')]
 	public static function index(Request $request):Response{
-		MiddlewareFacade::web(); // load session
-		if(true){ // is not logged in placeholder.
+		MiddlewareFacade::web();
+		MiddlewareFacade::db();
+		$manager = Authentication::manager();
+		if($manager === null){
 			return new Response()->header('Location', Url::home().'/login')->status(302);
 		}
-		$res = new Response();
-		$res->body('<h1>Manager Page</p1>');
-		return $res;
+		I18n::setLanguage();
+		I18n::load('public','manager');
+		$page = new PageContext();
+		$page->title(I18n::t('manager.dashboard.title'));
+		$page->index('manager');
+		$html = new HtmlPresenter();
+		$html->set('page',$page)
+			->set('manager',$manager->withAll()->toArray());
+		$html->render('/manager.php');
+		return new Response()->body($html->getClean());
 	}
 }

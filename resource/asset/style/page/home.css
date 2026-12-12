@@ -1,0 +1,45 @@
+@import "../component/common.css";
+@import "../component/header.css";
+@import "../component/form.css";
+
+#welcomeCard{
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	color: var(--color-fg);
+	padding: 1.5rem;
+	margin: 1rem;
+	border-radius: 0.5rem;
+	width: 24rem;
+	text-wrap: pretty;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75em;
+	justify-content: center;
+}
+#welcomeCard h1{
+	margin: 0;
+	font-size: 1.75rem;
+}
+#welcomeCard h4{
+	margin: 0;
+	color: var(--color-ac-1);
+}
+#welcomeCard p{
+	margin: 0;
+	color: var(--color-fg-dim);
+}
+#welcomeLogin{
+	align-self: center;
+	margin-top: 0.25rem;
+	padding: 0.625rem 1.25rem;
+	border-radius: 0.25rem;
+	font-weight: bold;
+	background-color: var(--color-ac-1);
+	color: var(--color-ac-fg);
+	text-decoration: none;
+	transition: filter 0.15s ease;
+}
+#welcomeLogin:hover{
+	filter: brightness(1.1);
+}

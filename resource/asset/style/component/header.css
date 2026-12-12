@@ -1,0 +1,46 @@
+header{
+	position: relative;
+	z-index: 1;
+	background-color: var(--color-ac-2);
+	height: 3rem;
+	box-sizing: border-box;
+	border-bottom: 1px solid var(--color-border);
+}
+header #headerContent{
+	height: 100%;
+	padding: 0 0.75rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+#headerLogo{
+	font-weight: bold;
+	font-size: 1.25rem;
+	letter-spacing: 0.08em;
+	color: var(--color-fg);
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+#headerLogo:hover{
+	color: var(--color-ac-1);
+}
+#headerList{
+	padding: 0;
+	margin: 0;
+	display: flex;
+	gap: 0.25rem;
+}
+#headerList li{
+	list-style: none;
+}
+#headerList li a{
+	display: flex;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.25rem;
+	text-decoration: none;
+	color: var(--color-fg);
+	transition: background-color 0.15s ease;
+}
+#headerList li a:hover{
+	background-color: var(--color-overlay);
+}

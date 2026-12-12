@@ -1,11 +1,62 @@
 {
+  "_authentication-C4CbcLvp.js": {
+    "file": "assets/authentication-C4CbcLvp.js",
+    "name": "authentication",
+    "imports": [
+      "_shortcut-BaC0QZwP.js"
+    ]
+  },
+  "_shortcut-BaC0QZwP.js": {
+    "file": "assets/shortcut-BaC0QZwP.js",
+    "name": "shortcut"
+  },
   "resource/asset/script/app.js": {
-    "file": "assets/app-CIzy3OIR.js",
+    "file": "assets/app-BaP5aVyP.js",
     "name": "app",
     "src": "resource/asset/script/app.js",
     "isEntry": true,
+    "dynamicImports": [
+      "resource/asset/script/page/home.js",
+      "resource/asset/script/page/login.js",
+      "resource/asset/script/page/manager.js"
+    ]
+  },
+  "resource/asset/script/page/home.js": {
+    "file": "assets/home-CBhfufqW.js",
+    "name": "home",
+    "src": "resource/asset/script/page/home.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shortcut-BaC0QZwP.js"
+    ],
     "css": [
-      "assets/app-E2F4X9vr.css"
+      "assets/home-Dz46BU5G.css"
+    ]
+  },
+  "resource/asset/script/page/login.js": {
+    "file": "assets/login-DBMQNK_2.js",
+    "name": "login",
+    "src": "resource/asset/script/page/login.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shortcut-BaC0QZwP.js",
+      "_authentication-C4CbcLvp.js"
+    ],
+    "css": [
+      "assets/login-Fdm5cOL7.css"
+    ]
+  },
+  "resource/asset/script/page/manager.js": {
+    "file": "assets/manager-rblGHc0G.js",
+    "name": "manager",
+    "src": "resource/asset/script/page/manager.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_shortcut-BaC0QZwP.js",
+      "_authentication-C4CbcLvp.js"
+    ],
+    "css": [
+      "assets/manager-DJzGknH-.css"
     ]
   }
 }

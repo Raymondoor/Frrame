@@ -11,5 +11,6 @@ use App\Controller\Manager\LoginController;
 return [
 	Route::route('GET','/login', fn(Request $request):Response=>LoginController::index($request)),
 	Route::route('POST','/login', fn(Request $request):Response=>LoginController::authenticate($request)),
+	Route::route('POST','/logout', fn(Request $request):Response=>LoginController::revoke($request)),
 	Route::route('GET','/manager', fn(Request $request):Response=>ManagerController::index($request)),
 ];

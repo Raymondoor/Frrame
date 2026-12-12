@@ -1,20 +1,68 @@
 <?php declare(strict_types=1);
 namespace App\Controller\Manager;
 use App\Base\Controller;
+use App\Engine\Core\Url;
 use App\Engine\Http\Request;
+use App\Engine\Http\Request\RequestMethod;
 use App\Engine\Http\Response;
 use App\Engine\Http\RouteAttribute;
+use App\Facade\MiddlewareFacade;
+use App\Logic\Authentication;
 use App\View\ApiTransceiver;
+use App\View\Context\PageContext;
+use App\View\Extension\I18n;
+use App\View\HtmlPresenter;
 class LoginController extends Controller{
 	#[RouteAttribute(method:RequestMethod::GET, path:'/login', accept:'text/html')]
 	public static function index(Request $request):Response{
-		$res = new Response();
-		$res->body('LOGIN CONTROLLER');
-		return $res;
+		MiddlewareFacade::web();
+		if(Authentication::check()){
+			return new Response()->header('Location', Url::home().'/manager')->status(302);
+		}
+		I18n::setLanguage();
+		I18n::load('public','manager');
+		$page = new PageContext();
+		$page->title(I18n::t('manager.login.title'));
+		$page->index('login');
+		$html = new HtmlPresenter();
+		$html->set('page',$page);
+		$html->render('/login.php');
+		return new Response()->body($html->getClean());
 	}
 	#[RouteAttribute(method:RequestMethod::POST, path:'/login', accept:'application/json')]
 	public static function authenticate(Request $request):Response{
+		MiddlewareFacade::web();
+		MiddlewareFacade::db();
+		I18n::setLanguage();
+		I18n::load('manager');
 		$api = new ApiTransceiver(new Response());
-		return $api->respond(2,'Credentials don\'t match.');
+		$input = $request->body->json ?? $request->body->form ?? [];
+		$email = is_string($input['email'] ?? null) ? trim($input['email']) : '';
+		$password = is_string($input['password'] ?? null) ? $input['password'] : '';
+		if($email === '' || $password === ''){
+			return $api->respond(ApiTransceiver::REQ_EMPTY_DATA, I18n::t('manager.login.empty'));
+		}
+		$manager = Authentication::attempt($email, $password);
+		if($manager === false){
+			return $api->respond(ApiTransceiver::REQ_INVALID_DATA, I18n::t('manager.login.invalid'));
+		}
+		Authentication::login($manager);
+		return $api->respond(
+			ApiTransceiver::SUCCESS,
+			I18n::t('manager.login.success',['name' => $manager->name]),
+			['redirect' => '/manager']
+		);
+	}
+	#[RouteAttribute(method:RequestMethod::POST, path:'/logout', accept:'application/json')]
+	public static function revoke(Request $request):Response{
+		MiddlewareFacade::web();
+		I18n::setLanguage();
+		I18n::load('manager');
+		Authentication::logout();
+		return new ApiTransceiver(new Response())->respond(
+			ApiTransceiver::SUCCESS,
+			I18n::t('manager.dashboard.loggedOut'),
+			['redirect' => '/login']
+		);
 	}
 }

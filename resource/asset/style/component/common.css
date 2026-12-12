@@ -1,0 +1,36 @@
+:root{
+	--color-bg: #151515;
+	--color-bg-2: #151818;
+	--color-fg: #e7f3f3;
+	--color-fg-dim: #9bbec2;
+	--color-ac-1: #8ebfb9;
+	--color-ac-2: #3b5e5b;
+	--color-ac-fg: #06231f;
+	--color-surface: #ffffff0d;
+	--color-overlay: #ffffff1f;
+	--color-border: #ffffff1a;
+	--color-shadow: #00000066;
+	--color-ok: #58da97;
+	--color-warn: #ffd580;
+	--color-err: #ef778b;
+}
+body{
+	margin: 0;
+	min-height: 100vh;
+	background-color: var(--color-bg);
+	color: var(--color-fg);
+	box-sizing: border-box;
+	font-family: Arial, Helvetica, sans-serif;
+}
+.screen{
+	max-width: 1920px;
+	min-width: 240px;
+	margin-left: auto;
+	margin-right: auto;
+}
+main{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: calc(100vh - 3rem);
+}

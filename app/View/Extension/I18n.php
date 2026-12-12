@@ -10,7 +10,7 @@ class I18n{
 	/**
 	 * Bump manually whenever a `resource/i18n/**` file changes.
 	 */
-	public const string VERSION = '2';
+	public const string VERSION = '1';
 	/**
 	 * @var array<string, array>
 	 */

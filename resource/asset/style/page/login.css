@@ -1,0 +1,7 @@
+@import "../component/common.css";
+@import "../component/header.css";
+@import "../component/form.css";
+
+#loginForm{
+	margin-top: -3rem;
+}
