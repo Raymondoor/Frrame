@@ -1,7 +1,7 @@
 {
     "name": "raymondoor/frrame",
     "description": "An application frame blueprint.",
-    "version": "3.0.3",
+    "version": "3.0.4",
     "type": "project",
     "keywords": ["Frrame","framework"],
     "time": "2026-12-12",
