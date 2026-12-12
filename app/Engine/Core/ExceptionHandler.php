@@ -14,7 +14,7 @@ final readonly class ExceptionHandler{
 			$log .= '"'.$t->getMessage().'"'.PHP_EOL;
 			$log .= 'Trace:'.PHP_EOL.$t->getTraceAsString().PHP_EOL;
 			$log .= '------'.PHP_EOL.PHP_EOL;
-			if(error_log($log, 3, __DIR__.'/../../log/handler.log')){
+			if(error_log($log, 3, __DIR__.'/../../../log/handler.log')){
 				http_response_code(500);
 			}else{
 				http_response_code(503);
