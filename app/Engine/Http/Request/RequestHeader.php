@@ -1,51 +1,48 @@
 <?php declare(strict_types=1);
 namespace App\Engine\Http\Request;
 final readonly class RequestHeader{
-	public function __construct(){}
 	public ?RequestMethod $method;
 	public ?string $uri;
 	public ?string $protocol;
-	/**
-	 * @var string[]
-	 */
+	/** @var string[] */
 	public array $fields;
-	public function load():void{
+	public function __construct(){
 		$this->loadMethod();
 		$this->loadUri();
 		$this->loadProtocol();
 		$this->loadFields();
-		$this->loadHelpers();
 	}
 	/**
 	 * Value of `$_SERVER[$key]` or `null`
 	 * @param string $key
-	 * @return string|null
+	 * @return ?string
 	 */
-	public function server(string $key):string|null{
-		return $_SERVER[$key] ?? null;
+	public function server(string $key):?string{
+		$val = $_SERVER[$key] ?? null;
+		return is_string($val) ? $val : null;
 	}
 	/**
 	 * Returns HTTP request method
 	 * @return string
 	 */
 	public function method():?RequestMethod{
-		return $this->method ?? null;
+		return $this->method;
 	}
 	/**
 	 * Returns value of a given request header
 	 * @param string $key
-	 * @return mixed|string|null
+	 * @return ?string
 	 */
-	public function getH(string $key):string|null{
+	public function getH(string $key):?string{
 		// caps are irrelevant
 		return $this->fields[strtolower($key)] ?? null;
 	}
 	/**
 	 * Appended 'X-' to `RequestHeader::getH()`
 	 * @param string $key
-	 * @return string|null
+	 * @return ?string
 	 */
-	public function getXH(string $key):string|null{
+	public function getXH(string $key):?string{
 		return $this->getH('X-'.$key);
 	}
 	/**
@@ -55,11 +52,9 @@ final readonly class RequestHeader{
 	 * @param bool $caseSensitive
 	 * @return bool `true` if exact match
 	 */
-	public function isH(string $key, string $value, bool $caseSensitive = false):bool{
+	public function isH(string $key, string $value, bool $caseSensitive = true):bool{
 		$header = $this->getH($key);
-		if($header === null){
-			return false;
-		}
+		if($header === null)return false;
 		if($caseSensitive){
 			return $header === $value;
 		}
@@ -72,43 +67,32 @@ final readonly class RequestHeader{
 	 * @param bool $caseSensitive
 	 * @return bool `true` if exact or partial match
 	 */
-	public function containsH(string $key, string $value, bool $caseSensitive = false):bool{
+	public function containsH(string $key, string $value, bool $caseSensitive = true):bool{
 		$header = $this->getH($key);
-		if($header === null){
-			return false;
-		}
+		if($header === null)return false;
 		if($caseSensitive){
 			return str_contains($header, $value);
 		}
 		return str_contains(strtolower($header),strtolower($value));
 	}
 	private function loadMethod():void{
-		if(!isset($this->method)){
-			$this->method = RequestMethod::from($_SERVER['REQUEST_METHOD'] ?? 'GET');
-		}
+		$method = strtoupper($this->server('REQUEST_METHOD') ?? 'GET');
+    	$this->method = RequestMethod::tryFrom($method);
 	}
 	private function loadUri():void{
-		if(!isset($this->uri)){
-			$this->uri = $_SERVER['REQUEST_URI'] ?? null;
-		}
+		$this->uri = $this->server('REQUEST_URI');
 	}
 	private function loadProtocol():void{
-		if(!isset($this->protocol)){
-			$this->protocol = $_SERVER['SERVER_PROTOCOL'] ?? null;
-		}
+		$this->protocol = $this->server('SERVER_PROTOCOL');
 	}
 	/**
 	 * Get all headers from this current http request
 	 * @author Ralph Khattar <ralph.khattar@gmail.com> (Original Author)
-	 * @author Towa Okazaki <torhc17311@gmail.com> (Modifier)
+	 * @author Raymondoor <torhc17311@gmail.com> (Modifier)
 	 * @see https://packagist.org/packages/ralouphie/getallheaders
 	 * @license MIT
-	 * @return string[]
 	 */
 	private function loadFields():void{
-		if(isset($this->fields)){
-			return;
-		}
 		$headers = []; // temp array
 		$copy_server = [
 			'CONTENT_TYPE'   => 'Content-Type',
@@ -120,25 +104,24 @@ final readonly class RequestHeader{
 				$key = substr($key, 5);
 				if(!isset($copy_server[$key]) || !isset($_SERVER[$key])){
 					$key = str_replace(' ', '-', ucwords(strtolower(str_replace('_', ' ', $key))));
-					$headers[strtolower($key)] = $value;
+					if(is_string($value)){
+						$headers[strtolower($key)] = $value;
+					}
 				}
-			} elseif(isset($copy_server[$key])){
+			}elseif(isset($copy_server[$key]) && is_string($value)){
 				$headers[strtolower($copy_server[$key])] = $value;
 			}
 		}
-		if(!isset($headers['Authorization'])){
-			if(isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])){
-				$headers['Authorization'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
-			} elseif(isset($_SERVER['PHP_AUTH_USER'])){
-				$basic_pass = isset($_SERVER['PHP_AUTH_PW']) ?? '';
-				$headers['Authorization'] = 'Basic '.base64_encode($_SERVER['PHP_AUTH_USER'].':'.$basic_pass);
-			} elseif(isset($_SERVER['PHP_AUTH_DIGEST'])){
-				$headers['Authorization'] = $_SERVER['PHP_AUTH_DIGEST'];
+		if(!isset($headers['authorization'])){
+			if(is_string($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? null)){
+				$headers['authorization'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+			}elseif(is_string($_SERVER['PHP_AUTH_USER'] ?? null)){
+				$basic_pass = $_SERVER['PHP_AUTH_PW'] ?? '';
+				$headers['authorization'] = 'Basic '.base64_encode($_SERVER['PHP_AUTH_USER'].':'.$basic_pass);
+			}elseif(is_string($_SERVER['PHP_AUTH_DIGEST'] ?? null)){
+				$headers['authorization'] = $_SERVER['PHP_AUTH_DIGEST'];
 			}
 		}
 		$this->fields = $headers;
-	}
-	private function loadHelpers():void{
-
 	}
 }

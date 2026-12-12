@@ -9,9 +9,7 @@ final class RequestBuilder{
 		return new Request($h,self::buildBody($h));
 	}
 	public static function buildHeader():RequestHeader{
-		$h = new RequestHeader();
-		$h->load();
-		return $h;
+		return new RequestHeader();
 	}
 	public static function buildBody(RequestHeader $h):RequestBody{
 		$b = new RequestBody();
