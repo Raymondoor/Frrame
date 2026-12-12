@@ -9,7 +9,7 @@ class Database{
     public static string $dsn = '';
     public static ?string $username = null;
     public static ?string $password = null;
-    public static ?array $options = [];
+    public static array $options = [];
 	/**
 	 * Connect using `\PDO`
 	 * @param 'sqlite'|'mysql'|'pgsql' $driver
@@ -20,7 +20,7 @@ class Database{
 	 * @throws \PDOException
 	 * @return bool `true` on success
 	 */
-	public static function connect(string $driver, string $dsn, ?string $username = null, ?string $password = null, ?array $options = null):bool{
+	public static function connect(string $driver, string $dsn, ?string $username = null, ?string $password = null, array $options = []):bool{
 		if(!self::connected()){
 			self::$driver = $driver;
             self::$dsn = $dsn;
