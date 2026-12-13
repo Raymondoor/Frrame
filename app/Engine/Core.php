@@ -21,7 +21,7 @@ final class Core{
 		if(!Core\Ini::setTimezone(Core\Env::get('APP_TIMEZONE','UTC'))){
 			Core\Log\Log::warning('bootstrap', 'Timezone could not be specified.');
 		}
-		if(!Core\ExceptionHandler::load()){
+		if(!Core\ExceptionHandler::load(Core\Env::get('APP_PROD',true))){
 			Core\Log\Log::alert('bootstrap', 'Exception handler could not be registered.');
 		}
 		if(!Core\Url::load((string)Core\Env::get('APP_URL'))){
