@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex">
+	<title>500 Internal Server Error | Frrame</title>
+	<style>
+		:root{
+			--color-bg: #151515;
+			--color-bg-2: #151818;
+			--color-fg: #e7f3f3;
+			--color-fg-dim: #9bbec2;
+			--color-ac-1: #8ebfb9;
+			--color-ac-2: #3b5e5b;
+			--color-ac-fg: #06231f;
+			--color-surface: #ffffff0d;
+			--color-overlay: #ffffff1f;
+			--color-border: #ffffff1a;
+			--color-shadow: #00000066;
+			--color-ok: #58da97;
+			--color-warn: #ffd580;
+			--color-err: #ef778b;
+		}
+		body{
+			margin: 0;
+			min-height: 100vh;
+			background-color: var(--color-bg);
+			color: var(--color-fg);
+			box-sizing: border-box;
+			font-family: Arial, Helvetica, sans-serif;
+		}
+		.screen{
+			max-width: 1920px;
+			min-width: 240px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+		main{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 100vh;
+		}
+		#errorCard{
+			background-color: var(--color-surface);
+			border: 1px solid var(--color-border);
+			box-shadow: 0 1rem 2rem var(--color-shadow);
+			color: var(--color-fg);
+			padding: 2.5rem 1.5rem;
+			margin: 1rem;
+			border-radius: 0.5rem;
+			width: 24rem;
+			max-width: calc(100vw - 2rem);
+			box-sizing: border-box;
+			text-wrap: pretty;
+			text-align: center;
+			display: flex;
+			flex-direction: column;
+			gap: 0.75em;
+			justify-content: center;
+		}
+		#errorCode{
+			margin: 0;
+			font-size: clamp(4rem, 20vw, 6rem);
+			line-height: 1;
+			font-weight: bold;
+			letter-spacing: -0.05em;
+			color: var(--color-fg);
+		}
+		#errorCard h2{
+			margin: 0;
+			font-size: 1.125rem;
+			color: var(--color-ac-1);
+		}
+		#errorCard p{
+			margin: 0;
+			color: var(--color-fg-dim);
+		}
+		#errorBack{
+			align-self: center;
+			margin-top: 0.5rem;
+			padding: 0.625rem 1.25rem;
+			border: none;
+			border-radius: 0.25rem;
+			font-family: inherit;
+			font-size: 1rem;
+			font-weight: bold;
+			background-color: var(--color-ac-1);
+			color: var(--color-ac-fg);
+			cursor: pointer;
+			transition: filter 0.15s ease;
+		}
+		#errorBack:hover,
+		#errorBack:focus-visible{
+			filter: brightness(1.1);
+		}
+		#errorBack[hidden]{
+			display: none;
+		}
+	</style>
+</head>
+<body>
+<main class="screen">
+	<div id="errorCard">
+		<h1 id="errorCode">500</h1>
+		<h2>Internal Server Error</h2>
+		<p>Something went wrong on our end. Please try again later.</p>
+		<button type="button" id="errorBack" hidden>Go back</button>
+	</div>
+</main>
+<script>
+(function(){
+	var back = document.getElementById('errorBack');
+	if(!back || window.history.length < 2) return;
+	back.hidden = false;
+	back.addEventListener('click', function(){
+		window.history.back();
+	});
+})();
+</script>
+</body>
+</html>
